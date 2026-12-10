@@ -1,0 +1,175 @@
+@charset "UTF-8";
+
+/* Faz width e height incluirem padding e borda, evitando estouro de tamanho. */
+* {
+    box-sizing: border-box;
+}
+
+/* Suaviza a rolagem quando a página navega para uma âncora. */
+html {
+    scroll-behavior: smooth;
+}
+
+/* Organiza a página em coluna e ocupa pelo menos a altura da tela. */
+body {
+    display: flex;
+    flex-direction: column;
+    /* Evita que o layout fique estreito demais em telas pequenas. */
+    min-width: 320px;
+    /* Ajuda a manter o footer no fim da tela quando há pouco conteúdo. */
+    min-height: 100vh;
+    /* Remove a margem padrão do navegador. */
+    margin: 0;
+    /* Define cores padrão para texto e fundo. */
+    color: #111;
+    background: #fff;
+}
+
+/* Faz o cabeçalho ocupar a tela e centraliza seu conteúdo. */
+header {
+    display: grid;
+    /* 100vh é o fallback; 100svh acompanha melhor a área visível no celular. */
+    min-height: 100vh;
+    min-height: 100svh;
+    /* Centraliza horizontal e verticalmente o conteúdo do grid. */
+    place-items: center;
+    /* Mantém espaço entre o conteúdo e as bordas em telas menores. */
+    padding: 2rem 1.25rem;
+    color: #fff;
+    background: #000;
+    text-align: center;
+}
+
+/* clamp(mínimo, ideal, máximo) adapta o título à largura da tela. */
+.header__content h1 {
+    margin: 0;
+    font-family: "Passion One", cursive;
+    font-size: clamp(3.5rem, 11vw, 8rem);
+    line-height: 0.95;
+}
+
+/* Estilo da autoria abaixo do título. */
+.header__content p {
+    margin: 1.25rem 0 0;
+    font-family: Verdana, Geneva, Tahoma, sans-serif;
+    font-size: clamp(0.9rem, 2vw, 1.1rem);
+}
+
+/* Herda a cor do elemento pai e remove o sublinhado padrão dos links. */
+a {
+    color: inherit;
+    text-decoration: none;
+}
+
+/* Indica que o link é interativo quando o mouse passa sobre ele. */
+a:hover {
+    text-decoration: underline;
+}
+
+/* Ocupa o espaço livre entre o header e o footer. */
+main {
+    flex: 1;
+}
+
+/* Estilo compartilhado pelas estrofes sem imagem. */
+.stanza {
+    display: flex;
+    /* Empilha os parágrafos verticalmente. */
+    flex-direction: column;
+    /* Centraliza o conjunto de estrofes na altura da seção. */
+    justify-content: center;
+    /* Alinha o texto à esquerda. */
+    align-items: flex-start;
+    /* Altura mínima; a seção ainda pode crescer se o texto quebrar. */
+    min-height: 70vh;
+    /* Espaçamento responsivo: clamp limita o mínimo e o máximo. */
+    padding: clamp(3rem, 10vh, 8rem) clamp(1.25rem, 7vw, 6rem);
+    background: #fff;
+    border-shadow: 0px 0px 10px rgba(0, 0, 0, 0.767);
+}
+
+/* Formatação comum dos versos. As tags <br> no HTML controlam as quebras. */
+.stanza__text {
+    margin: 0;
+    font-family: "Sriracha", cursive;
+    /* A fonte cresce com a tela, sem ficar pequena ou exagerada demais. */
+    font-size: clamp(1.25rem, 3.4vw, 2.5rem);
+    line-height: 1.65;
+}
+
+/* Cria espaço entre estrofes consecutivas dentro da mesma seção. */
+.stanza__text + .stanza__text {
+    margin-top: 3rem;
+}
+
+/* Aparência geral das seções com imagem de fundo. */
+.stanza--image {
+    min-height: 80vh;
+    color: #fff;
+    /* Cor reserva enquanto a imagem carrega ou caso ela não esteja disponível. */
+    background-color: #333;
+    /* Centraliza a imagem e cobre toda a seção, podendo cortar as bordas. */
+    background-position: center;
+    background-repeat: no-repeat;
+    background-size: cover;
+    /* Efeito parallax clássico: a imagem fica fixa enquanto a seção rola. */
+    background-attachment: fixed;
+}
+
+/* Fundo semitransparente atrás dos versos para facilitar a leitura. */
+.stanza--image .stanza__text {
+    /* Faz o fundo envolver o texto, sem ocupar toda a largura disponível. */
+    width: fit-content;
+    /* Impede o texto de ultrapassar a seção em telas estreitas. */
+    max-width: 100%;
+    padding: clamp(1rem, 2vw, 1.5rem);
+    /* 0.55 controla a transparência: 0 é transparente e 1 é opaco. */
+    background: rgba(0, 0, 0, 0.55);
+}
+
+/* O # seleciona um id; esta seção usa id="section0" no HTML. */
+#section0 {
+    background-image: url("../pacote-d012/imagens/background001.jpg");
+}
+
+/* Esta seção usa id="section2"; o caminho é relativo ao arquivo CSS. */
+#section2 {
+    background-image: url("../pacote-d012/imagens/background002.jpg");
+}
+
+/* O footer ocupa toda a largura disponível e recebe o estilo escuro. */
+footer {
+    width: 100%;
+    padding: 1rem;
+    color: #fff;
+    background: #000;
+    text-align: center;
+    font-family: Verdana, Geneva, Tahoma, sans-serif;
+}
+
+/* Remove a margem padrão do parágrafo e ajusta o tamanho em telas menores. */
+footer p {
+    margin: 0;
+    font-size: clamp(0.8rem, 2vw, 1rem);
+}
+
+footer p a {
+    text-decoration: none;
+    font-weight: bold;
+    color: white;
+}
+
+/* Ajustes específicos para celulares com largura de até 480px. */
+@media (max-width: 480px) {
+    .stanza {
+        /* Deixa a altura acompanhar o texto em vez de reservar 70% da tela. */
+        min-height: auto;
+        /* Mantém espaço vertical confortável no celular. */
+        padding-block: 4rem;
+    }
+
+    /* A seção com imagem continua alta o suficiente para mostrar o fundo. */
+    .stanza--image {
+        min-height: 75vh;
+    }
+}
